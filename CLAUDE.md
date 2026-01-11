@@ -1,4 +1,6 @@
-# Repository Guidelines
+# Agent Instructions
+
+These guidelines are for AI agents working on this codebase. Follow the [Agent Development Workflow](#agent-development-workflow) when implementing features.
 
 ## Project Structure & Module Organization
 
@@ -15,6 +17,66 @@
 - `uv run mkdocs build` builds the documentation and checks for warnings and errors.
 - `uv format` formats code according to project style guidelines.
 - `uv run ruff check --fix` lints the code and auto-fixes issues where possible.
+
+## Agent Development Workflow
+
+When implementing a new feature, follow this workflow:
+
+### 1. Plan the Work
+
+Before writing code, understand the scope and design:
+
+- Read relevant existing code to understand patterns and conventions
+- Identify which modules need changes
+- Consider edge cases and error handling
+- Break complex features into smaller, testable increments
+
+### 2. Develop with Tests
+
+Write code and tests together, maintaining high coverage:
+
+- Write tests alongside implementation, not after
+- Run `uv run pytest` frequently to catch regressions early
+- Aim for comprehensive test coverage of new functionality
+- Use `uv run pytest -n auto` for faster parallel test execution
+- Keep the test suite passing at all times
+
+### 3. Add Documentation and Changelog
+
+When coding is complete:
+
+- Update or add documentation following the Diataxis framework
+- Add changelog entries to `docs/CHANGELOG.md` under `## [Unreleased]`
+- Ensure docstrings are complete for public APIs
+
+### 4. Lint and Validate
+
+Before committing, run all quality checks:
+
+```bash
+uv format
+uv run ruff check --fix
+uv run mkdocs build
+```
+
+Fix any errors or warnings before proceeding.
+
+### 5. Commit Changes
+
+Create a commit following Conventional Commits:
+
+- Use appropriate type: `feat`, `fix`, `docs`, `refactor`, `test`, etc.
+- Write a clear, concise description
+- Include body text explaining "why" for non-trivial changes
+- Reference related issues if applicable
+
+### 6. Push for Review
+
+Submit changes via pull request:
+
+- Push to a feature branch, never directly to `main`
+- All changes must go through code review
+- Ensure CI passes before requesting review
 
 
 ## Coding Style & Naming Conventions

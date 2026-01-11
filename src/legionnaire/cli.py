@@ -153,7 +153,7 @@ def cmd_init(args: argparse.Namespace) -> int:
     # From branches
     branch_prefix = f"{parent_id}/"
     for branch in list_branches_with_prefix(repo_root, branch_prefix):
-        suffix = branch[len(branch_prefix):]
+        suffix = branch[len(branch_prefix) :]
         if suffix != "parent" and "/" not in suffix:
             existing_child_branches.add(suffix)
 
@@ -441,14 +441,16 @@ def cmd_list(args: argparse.Namespace) -> int:
                 window_exists = False
                 if session:
                     window_exists = any(w.name == wt.path.name for w in session.windows)
-                children.append({
-                    "id": wt.path.name,
-                    "branch": wt.branch,
-                    "path": wt.path,
-                    "window": window_exists,
-                    "agent_status": status,
-                    "agent_pid": pid,
-                })
+                children.append(
+                    {
+                        "id": wt.path.name,
+                        "branch": wt.branch,
+                        "path": wt.path,
+                        "window": window_exists,
+                        "agent_status": status,
+                        "agent_pid": pid,
+                    }
+                )
 
         children.sort(key=lambda c: c["id"])
 
@@ -484,7 +486,8 @@ def cmd_list(args: argparse.Namespace) -> int:
             # Count children
             parent_dir_path = parent_dir(worktrees_root, parent_id)
             child_count = sum(
-                1 for wt in worktrees
+                1
+                for wt in worktrees
                 if wt.path.parent == parent_dir_path and wt.path.name != "parent"
             )
 

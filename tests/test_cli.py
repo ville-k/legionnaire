@@ -24,13 +24,17 @@ class TestParser:
 
     def test_init_with_options(self):
         parser = create_parser()
-        args = parser.parse_args([
-            "init", "parent",
-            "--agent", "cursor",
-            "--no-tmux",
-            "--dry-run",
-            "--verbose",
-        ])
+        args = parser.parse_args(
+            [
+                "init",
+                "parent",
+                "--agent",
+                "cursor",
+                "--no-tmux",
+                "--dry-run",
+                "--verbose",
+            ]
+        )
         assert args.agent == "cursor"
         assert args.no_tmux is True
         assert args.dry_run is True
@@ -71,11 +75,17 @@ class TestInitCommand:
     def test_init_dry_run(self, git_repo: Path, capsys):
         """Test init with --dry-run doesn't create anything."""
         import sys
+
         original_argv = sys.argv
         try:
             sys.argv = [
-                "legion", "init", "test-parent",
-                "--repo", str(git_repo), "--dry-run", "--no-tmux"
+                "legion",
+                "init",
+                "test-parent",
+                "--repo",
+                str(git_repo),
+                "--dry-run",
+                "--no-tmux",
             ]
             result = main()
             assert result == 0
@@ -89,6 +99,7 @@ class TestInitCommand:
     def test_init_creates_parent_worktree(self, git_repo: Path):
         """Test init creates parent worktree."""
         import sys
+
         original_argv = sys.argv
         try:
             sys.argv = ["legion", "init", "test-parent", "--repo", str(git_repo), "--no-tmux"]
@@ -106,11 +117,18 @@ class TestInitCommand:
     def test_init_creates_children(self, git_repo: Path):
         """Test init creates child worktrees."""
         import sys
+
         original_argv = sys.argv
         try:
             sys.argv = [
-                "legion", "init", "test-parent", "child-a", "child-b",
-                "--repo", str(git_repo), "--no-tmux"
+                "legion",
+                "init",
+                "test-parent",
+                "child-a",
+                "child-b",
+                "--repo",
+                str(git_repo),
+                "--no-tmux",
             ]
             result = main()
             assert result == 0
@@ -126,11 +144,17 @@ class TestInitCommand:
     def test_init_is_idempotent(self, git_repo: Path):
         """Test init can be run multiple times safely."""
         import sys
+
         original_argv = sys.argv
         try:
             sys.argv = [
-                "legion", "init", "test-parent", "child",
-                "--repo", str(git_repo), "--no-tmux"
+                "legion",
+                "init",
+                "test-parent",
+                "child",
+                "--repo",
+                str(git_repo),
+                "--no-tmux",
             ]
 
             # First run
@@ -154,12 +178,19 @@ class TestRemoveCommand:
     def test_remove_child(self, git_repo: Path):
         """Test removing a specific child."""
         import sys
+
         original_argv = sys.argv
         try:
             # First create
             sys.argv = [
-                "legion", "init", "test-parent", "child-a", "child-b",
-                "--repo", str(git_repo), "--no-tmux"
+                "legion",
+                "init",
+                "test-parent",
+                "child-a",
+                "child-b",
+                "--repo",
+                str(git_repo),
+                "--no-tmux",
             ]
             main()
 
@@ -179,12 +210,18 @@ class TestRemoveCommand:
     def test_remove_parent_removes_all(self, git_repo: Path):
         """Test removing parent removes everything."""
         import sys
+
         original_argv = sys.argv
         try:
             # First create
             sys.argv = [
-                "legion", "init", "test-parent", "child",
-                "--repo", str(git_repo), "--no-tmux"
+                "legion",
+                "init",
+                "test-parent",
+                "child",
+                "--repo",
+                str(git_repo),
+                "--no-tmux",
             ]
             main()
 
@@ -207,6 +244,7 @@ class TestListCommand:
     def test_list_empty(self, git_repo: Path, capsys):
         """Test list when no parents exist."""
         import sys
+
         original_argv = sys.argv
         try:
             sys.argv = ["legion", "list", "--repo", str(git_repo)]
@@ -221,6 +259,7 @@ class TestListCommand:
     def test_list_shows_parents(self, git_repo: Path, capsys):
         """Test list shows existing parents."""
         import sys
+
         original_argv = sys.argv
         try:
             # Create a parent
@@ -240,12 +279,19 @@ class TestListCommand:
     def test_list_parent_children(self, git_repo: Path, capsys):
         """Test list shows children of a parent."""
         import sys
+
         original_argv = sys.argv
         try:
             # Create parent with children
             sys.argv = [
-                "legion", "init", "test-parent", "child-a", "child-b",
-                "--repo", str(git_repo), "--no-tmux"
+                "legion",
+                "init",
+                "test-parent",
+                "child-a",
+                "child-b",
+                "--repo",
+                str(git_repo),
+                "--no-tmux",
             ]
             main()
 
