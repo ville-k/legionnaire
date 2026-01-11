@@ -14,6 +14,7 @@ You'll create a development setup for a feature called "user-dashboard" with thr
 - Git repository with at least one commit
 - tmux installed and available
 - Legionnaire installed (`uv add legionnaire` or `pip install legionnaire`)
+- Recommended: [Configure tmux for pane splits](../how-to/configure-tmux.md) so new panes open in the correct directory
 
 ## Step 1: Navigate to Your Repository
 
@@ -146,6 +147,7 @@ You've learned how to:
 
 ## Next Steps
 
+- [Configure tmux](../how-to/configure-tmux.md) for optimal pane splitting behavior
 - Learn more about [managing children](../how-to/manage-children.md)
 - Understand the [architecture](../explanation/architecture.md)
 - See the full [CLI reference](../reference/cli.md)
