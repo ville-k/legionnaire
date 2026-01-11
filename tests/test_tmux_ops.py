@@ -122,6 +122,20 @@ class TestEnsureChildWindow:
         window = ensure_child_window(managed_session, "child-1", tmp_path)
         assert window.name == "child-1"
 
+    def test_creates_window_in_correct_directory(self, managed_session, tmp_path):
+        """Verify the window's pane starts in the specified directory."""
+        child_dir = tmp_path / "child-worktree"
+        child_dir.mkdir()
+
+        window = ensure_child_window(managed_session, "child-1", child_dir)
+
+        # Verify the pane's current path is the child directory
+        pane = window.panes[0]
+        # pane_current_path may have /private prefix on macOS
+        assert str(child_dir) in pane.pane_current_path or pane.pane_current_path.endswith(
+            str(child_dir.name)
+        )
+
     def test_returns_existing_window(self, managed_session, tmp_path):
         window1 = ensure_child_window(managed_session, "child-1", tmp_path)
         window2 = ensure_child_window(managed_session, "child-1", tmp_path)

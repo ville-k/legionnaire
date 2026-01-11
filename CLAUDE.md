@@ -72,13 +72,19 @@ Create a commit following Conventional Commits:
 - Include body text explaining "why" for non-trivial changes
 - Reference related issues if applicable
 
-### 6. Push for Review
+### 6. Create Pull Request
 
-Submit changes via pull request:
+**Once all completion criteria are met, immediately create a PR for review:**
 
-- Push to a feature branch, never directly to `main`
-- All changes must go through code review
-- Ensure CI passes before requesting review
+```bash
+git push -u origin <branch-name>
+gh pr create --fill
+```
+
+- Never push directly to `main` - all changes require code review
+- Push and create PR as soon as tests pass and linting is clean
+- The PR description should summarize changes and reference any related issues
+- Wait for CI to pass before requesting human review
 
 
 ## Coding Style & Naming Conventions

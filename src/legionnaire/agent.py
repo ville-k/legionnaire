@@ -91,18 +91,20 @@ def get_agent_status(child_worktree: Path) -> tuple[AgentStatus, int | None]:
     return AgentStatus.STOPPED, pid
 
 
-def launch_command(agent: AgentType, parent_id: str, child_id: str) -> str:
+def launch_command(agent: AgentType, parent_id: str, child_id: str, worktree_path: Path) -> str:
     """Generate the shell command to launch an agent.
 
     The command:
-    1. Exports LEGION_AGENT_NAME environment variable
-    2. Writes the shell's PID to .legion-agent.pid
-    3. exec's the agent CLI so the PID remains correct
+    1. Changes to the child worktree directory
+    2. Exports LEGION_AGENT_NAME environment variable
+    3. Writes the shell's PID to .legion-agent.pid
+    4. exec's the agent CLI so the PID remains correct
 
     Args:
         agent: The type of agent to launch.
         parent_id: The parent ID.
         child_id: The child ID.
+        worktree_path: The path to the child worktree.
 
     Returns:
         The bash command string to launch the agent.
@@ -117,6 +119,7 @@ def launch_command(agent: AgentType, parent_id: str, child_id: str) -> str:
         raise ValueError(f"Unknown agent type: {agent}")
 
     return (
+        f"cd {worktree_path} && "
         f'bash -lc \'export LEGION_AGENT_NAME="{agent_name}"; '
         f"echo $$ > {PIDFILE_NAME}; exec {agent_cmd}'"
     )
