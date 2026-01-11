@@ -1,0 +1,27 @@
+attic
+
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Coverage reports
+.coverage
+coverage_html/
+coverage.xml
+
+# Agent instructions
+specs/
+
+Slurmfile.toml
+
+.DS_Store
+
+# MkDocs build output
+site/
