@@ -107,9 +107,7 @@ class TestEnsureWorktreeAdd:
     def test_creates_new_worktree(self, git_repo: Path, tmp_path: Path):
         worktree_path = tmp_path / "new_worktree"
 
-        created = ensure_worktree_add(
-            git_repo, worktree_path, "new-branch", "HEAD"
-        )
+        created = ensure_worktree_add(git_repo, worktree_path, "new-branch", "HEAD")
 
         assert created is True
         assert worktree_path.exists()

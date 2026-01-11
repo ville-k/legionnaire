@@ -134,13 +134,9 @@ def ensure_managed_session(parent_id: str, parent_cwd: Path) -> libtmux.Session:
         pass
 
     # Set custom window status formats that use @legion_wstyle
+    session.set_option("window-status-format", "#{" + LEGION_WSTYLE_OPTION + "}#W#[default]")
     session.set_option(
-        "window-status-format",
-        "#{" + LEGION_WSTYLE_OPTION + "}#W#[default]"
-    )
-    session.set_option(
-        "window-status-current-format",
-        "#[bold]#{" + LEGION_WSTYLE_OPTION + "}#W#[default]"
+        "window-status-current-format", "#[bold]#{" + LEGION_WSTYLE_OPTION + "}#W#[default]"
     )
 
     return session

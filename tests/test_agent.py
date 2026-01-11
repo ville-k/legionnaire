@@ -113,7 +113,7 @@ class TestLaunchCommand:
     def test_claude_command(self):
         cmd = launch_command(AgentType.CLAUDE, "parent-id", "child-id")
 
-        assert "LEGION_AGENT_NAME=\"parent-id/child-id\"" in cmd
+        assert 'LEGION_AGENT_NAME="parent-id/child-id"' in cmd
         assert f"echo $$ > {PIDFILE_NAME}" in cmd
         assert "exec claude" in cmd
         assert cmd.startswith("bash -lc")
@@ -121,7 +121,7 @@ class TestLaunchCommand:
     def test_cursor_command(self):
         cmd = launch_command(AgentType.CURSOR, "parent-id", "child-id")
 
-        assert "LEGION_AGENT_NAME=\"parent-id/child-id\"" in cmd
+        assert 'LEGION_AGENT_NAME="parent-id/child-id"' in cmd
         assert f"echo $$ > {PIDFILE_NAME}" in cmd
         assert "exec cursor agent" in cmd
         assert cmd.startswith("bash -lc")
@@ -129,7 +129,7 @@ class TestLaunchCommand:
     def test_handles_slashes_in_ids(self):
         cmd = launch_command(AgentType.CLAUDE, "team/feature", "task")
 
-        assert "LEGION_AGENT_NAME=\"team/feature/task\"" in cmd
+        assert 'LEGION_AGENT_NAME="team/feature/task"' in cmd
 
 
 class TestKillAgentIfRunning:

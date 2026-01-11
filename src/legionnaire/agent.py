@@ -117,7 +117,7 @@ def launch_command(agent: AgentType, parent_id: str, child_id: str) -> str:
         raise ValueError(f"Unknown agent type: {agent}")
 
     return (
-        f"bash -lc 'export LEGION_AGENT_NAME=\"{agent_name}\"; "
+        f'bash -lc \'export LEGION_AGENT_NAME="{agent_name}"; '
         f"echo $$ > {PIDFILE_NAME}; exec {agent_cmd}'"
     )
 
