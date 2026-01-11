@@ -209,7 +209,7 @@ def cmd_init(args: argparse.Namespace) -> int:
                 if agent_type:
                     status, pid = get_agent_status(child_wt_path)
                     if status != AgentStatus.RUNNING:
-                        cmd = launch_command(agent_type, parent_id, child_id)
+                        cmd = launch_command(agent_type, parent_id, child_id, child_wt_path)
                         send_keys_to_window(window, cmd)
                         if verbose:
                             print(f"  Launched {agent_type.value} agent")

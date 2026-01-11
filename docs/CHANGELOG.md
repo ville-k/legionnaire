@@ -20,3 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Stateless design with PID file-based agent tracking
 - MkDocs Material documentation following Diataxis framework
 - Tutorials, how-to guides, reference, and explanation sections
+
+### Fixed
+
+- Child windows now set working directory correctly so new panes open in the worktree
