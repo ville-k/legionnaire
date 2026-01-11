@@ -20,3 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Stateless design with PID file-based agent tracking
 - MkDocs Material documentation following Diataxis framework
 - Tutorials, how-to guides, reference, and explanation sections
+
+### Fixed
+
+- Agent launch command now explicitly changes to the child worktree directory
+
+### Added
+
+- Test verifying child window panes start in correct directory
+- How-to guide for configuring tmux pane splits to use current directory

@@ -16,6 +16,10 @@ How-to guides are **task-oriented** recipes that help you accomplish specific go
 
 - [Remove Worktrees](remove-worktrees.md) - Clean up children and parents
 
+### Configuration
+
+- [Configure tmux](configure-tmux.md) - Optimize tmux for pane splits in worktrees
+
 ## Quick Reference
 
 | Task | Command |
