@@ -46,5 +46,5 @@ jobs:
       - name: Install dependencies
         run: uv sync --dev
 
-      - name: Run tests
-        run: uv run pytest -n auto
+      - name: Run tests with coverage
+        run: uv run pytest -n auto --cov --cov-report=term-missing
