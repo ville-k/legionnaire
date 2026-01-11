@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - GitHub Actions CI workflow for running tests and linting on pull requests
+- Coverage reporting with pytest-cov for local development
 - Initial implementation of Legionnaire CLI
 - `legion init` command for creating parent/child worktrees with tmux sessions
 - `legion remove` command for cleaning up worktrees, branches, and sessions
