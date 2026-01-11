@@ -13,6 +13,8 @@ These guidelines are for AI agents working on this codebase. Follow the [Agent D
 
 - `uv run pytest` executes the offline unit suite against the local backend.
 - `uv run pytest -n auto` runs tests in parallel using all available CPU cores (via pytest-xdist).
+- `uv run pytest --cov` runs tests with coverage report in terminal.
+- `uv run pytest --cov --cov-report=html` generates HTML coverage report in `htmlcov/`.
 - `uv run mkdocs serve` launches the documentation preview at `http://127.0.0.1:8000`; stop with `Ctrl+C`.
 - `uv run mkdocs build` builds the documentation and checks for warnings and errors.
 - `uv format` formats code according to project style guidelines.
