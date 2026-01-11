@@ -72,6 +72,7 @@ nav:
       - Initialize a Project: how-to/initialize-project.md
       - Manage Children: how-to/manage-children.md
       - Remove Worktrees: how-to/remove-worktrees.md
+      - Configure tmux: how-to/configure-tmux.md
   - Reference:
       - reference/index.md
       - CLI Reference: reference/cli.md

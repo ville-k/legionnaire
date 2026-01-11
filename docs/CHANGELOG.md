@@ -23,4 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Child windows now set working directory correctly so new panes open in the worktree
+- Agent launch command now explicitly changes to the child worktree directory
+
+### Added
+
+- Test verifying child window panes start in correct directory
+- How-to guide for configuring tmux pane splits to use current directory
