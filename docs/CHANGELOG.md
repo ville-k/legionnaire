@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Coverage gate in CI that fails if coverage drops below 73%
 - GitHub Actions CI workflow for running tests and linting on pull requests
 - Coverage reporting with pytest-cov for local development
 - Initial implementation of Legionnaire CLI
